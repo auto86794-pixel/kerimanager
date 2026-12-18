@@ -1,6 +1,20 @@
-# KeriManager 2.2 – Next.js / Git / Vercel / Neon
+# KeriManager 2.3 – Next.js / Git / Vercel / Neon
 
 A hét modulból álló magyar nyelvű kereskedelmi vezetői alkalmazás, prémium erdőzöld, bézs és matt pezsgőarany arculattal. A felület HTML/CSS/JavaScript, a kiszolgálás és az API Next.js App Router. A Neon munkatér mentése verziószámmal védi a párhuzamos módosításokat.
+
+## 2.3 frissítés – készletfigyelő
+
+Új menüpont: Készletfigyelő, kereséssel, kockázati szűréssel, CSV-exporttal, vezetői asszisztens jelzésekkel és előre kitölthető csapatfeladatokkal. A meglévő termékek adatai változatlanok: a fogyás vizsgált napjai, a beszállítási idő, a biztonsági tartalék napjai, az extra készletfedezeti cél és a pillanatkép dátuma opcionális új mezők. A becslés a rögzítéskori teljes készletből számol (a polckészletet nem kell hozzáadni), a 2 napnál régebbi dátumnál nem készít rendelési mennyiségi javaslatot. A nyitott rendelések, készletmozgások, csomagméretek és szezonalitás nincsenek beépítve. Nem automatikus beszerzés.
+
+Frissítés meglévő projektben: JSON mentés, ZIP kibontása a projekt gyökerébe, felülírás, a .git és .env.local megőrzése. Új SQL vagy környezeti változó nem kell.
+
+```powershell
+git add .
+git commit -m "KeriManager 2.3 Keszletfigyelo"
+git push
+```
+
+Próba: egy termék teljes készlete 35 db, polcon 12 db, minimum 20 db, eladott mennyiség 70 db / 7 nap, beszállítás 4 nap, tartalék 2 nap, extra fedezet 7 nap, pillanatkép mai dátummal. Várható napi átlag 10 db, fedezet 3,5 nap, utánrendelési pont 60 db, számított rendelési javaslat 95 db. Ellenőrizd a frissítést és a mentést is.
 
 ## 2.2 frissítés – meglévő telepítés
 
@@ -96,4 +110,4 @@ A GitHubhoz kapcsolt Vercel-projekt automatikusan új production deployt indít 
 
 ## Ellenőrzés
 
-A forrás szintaktikai ellenőrzése, az auth, adatvalidáció és KPI egységtesztjei (7 teszt), valamint a Next.js production build sikeresen lefutott. A saját Vercel deploy és a tényleges Vercel-domainről történő bejelentkezés/adatmentés a fenti beállítások után tesztelendő.
+A forrás szintaktikai ellenőrzése, az auth, adatvalidáció, KPI és készletfigyelő egységtesztjei (13 teszt, köztük szimulált felületi teszt), valamint a Next.js production build sikeresen lefutott. A saját Vercel deploy és a tényleges Vercel-domainről történő bejelentkezés/adatmentés a fenti beállítások után tesztelendő.

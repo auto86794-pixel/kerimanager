@@ -76,3 +76,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:1300px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.kpi-grid{grid-template-columns:1fr}}
 @media print{.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-item{break-inside:avoid}.kpi-item input{border:0;padding:0}.kpi-period .field input{border:none}.kpi-board{break-inside:auto}}
+
+/* 2.3 – készletfigyelő */
+.fc-method{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:18px}
+.fc-method .sub{line-height:1.55;margin-bottom:0}
+.fc-table-sub{margin:5px 0 0}.fc-table th,.fc-table td{padding:12px 10px;vertical-align:top}
+.fc-table td{font-variant-numeric:tabular-nums}
+.fc-table td small{display:block;color:#746951;font-size:11px;margin-top:5px;font-weight:400}
+.fc-product{min-width:145px;max-width:200px;white-space:normal}.fc-table .fc-risk{white-space:normal;max-width:150px}
+.fc-order{color:#21694f;font-weight:750}.fc-action{min-width:205px;max-width:260px;white-space:normal}
+.fc-action p{margin:0 0 8px;font-size:12px;line-height:1.4;color:#665439}
+.fc-buttons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fc-buttons .secondary{font-size:12px;padding:5px 9px}
+@media(max-width:720px){.fc-method{grid-template-columns:1fr;gap:12px}.fc-table .fc-action{min-width:180px}}

@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import * as stock from '../public/stock-forecast.js';
+import * as kpi from '../public/kpi.js';
+test('forecast rendering, editor and task handoff with simulated DOM',()=>{
+ const nodes=new Map();
+ const $=s=>{if(!nodes.has(s))nodes.set(s,{innerHTML:'',textContent:'',classList:{add(){},remove(){}},addEventListener(){},showModal(){this.open=true},close(){}});return nodes.get(s)};
+ const events={};
+ const document={querySelector:$,addEventListener:(name,fn)=>{(events[name]??=[]).push(fn)}};
+ const c=vm.createContext({...stock,...kpi,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}},crypto:{randomUUID:()=>Math.random().toString()},fetch:()=>new Promise(()=>{}),console});
+ const source=readFileSync(new URL('../public/app.js',import.meta.url),'utf8').replace(/^import .*;\n/gm,'');
+ vm.runInContext(source+'\n globalThis.testAPI={go,open,day,getData:()=>data,forecastPage,forecastRows};',c);
+ const api=c.testAPI;api.go('forecast');
+ assert.match($('#content').innerHTML,/Készletfigyelő/);
+ const product=api.getData().stock[0];
+ Object.assign(product,{qty:35,min:20,shelf:12,sold:70,soldDays:7,leadDays:4,bufferDays:2,cycleDays:7,snapshotDate:api.day()});
+ api.go('forecast');assert.match($('#content').innerHTML,/95 db/);assert.match($('#content').innerHTML,/Beszállításig kifogyhat/);
+ api.open('stock',product);assert.match($('#fields').innerHTML,/name="soldDays" type="number" value="7"/);
+ const btn={dataset:{forecasttask:product.id}};
+ for(const fn of events.click)fn({target:{closest:()=>btn}});
+ assert.match($('#fields').innerHTML,/Készletellenőrzés:/);assert.match($('#fields').innerHTML,/95 db/);
+});
