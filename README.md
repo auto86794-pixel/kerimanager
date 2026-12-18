@@ -1,6 +1,20 @@
-# KeriManager 2.1 – Next.js / Git / Vercel / Neon
+# KeriManager 2.2 – Next.js / Git / Vercel / Neon
 
 A hét modulból álló magyar nyelvű kereskedelmi vezetői alkalmazás, prémium erdőzöld, bézs és matt pezsgőarany arculattal. A felület HTML/CSS/JavaScript, a kiszolgálás és az API Next.js App Router. A Neon munkatér mentése verziószámmal védi a párhuzamos módosításokat.
+
+## 2.2 frissítés – meglévő telepítés
+
+A KPI irányítópult kilenc mutatót számol a hét meglévő modulból. Ma / 7 / 30 nap vagy egyéni időszak választható. A célértékek opcionálisak, az aktuális munkatérben mentődnek; nincs előre megadott vállalati célszám. A készlet aktuális pillanatkép, a feladatok és célok lezártsága aktuális státusz, a kampányok és betanítások átfedő programok összesített adatai. Ez nem történeti KPI-adattár.
+
+Meglévő telepítésnél készíts JSON-mentést, csomagold ki a ZIP-et a projekt gyökerébe felülírással (a .git és .env.local fájlokat/mappákat hagyd meg), majd futtasd:
+
+```powershell
+git add .
+git commit -m "KeriManager 2.2 KPI iranyitopult"
+git push
+```
+
+Nincs új környezeti változó vagy SQL-migráció: az opcionális kpiTargets mező a meglévő JSON munkatérben tárolódik. A Vercel deploy után bezárás/frissítés javasolt minden nyitott régi KeriManager fülön. A 2.2-es felületen állíts be próba KPI célértéket, mentsd, frissítsd az oldalt, és ellenőrizd a visszatöltést. CSV és nyomtatás/PDF is elérhető.
 
 ## 1. GitHub
 
@@ -9,7 +23,7 @@ Csomagold ki a ZIP-et a saját projektmappádba, például `F:\kerimanager` alá
 ```powershell
 git init
 git add .
-git commit -m "KeriManager 2.1 - Next.js Neon"
+git commit -m "KeriManager 2.2 - Next.js Neon"
 git branch -M main
 git remote add origin https://github.com/GITHUB_FELHASZNALONEV/kerimanager.git
 git push -u origin main
@@ -82,4 +96,4 @@ A GitHubhoz kapcsolt Vercel-projekt automatikusan új production deployt indít 
 
 ## Ellenőrzés
 
-A forrás szintaktikai ellenőrzése, az auth és adatvalidáció egységtesztjei, valamint a Next.js production build sikeresen lefutott. A saját Vercel deploy és a tényleges Vercel-domainről történő bejelentkezés/adatmentés a fenti beállítások után tesztelendő.
+A forrás szintaktikai ellenőrzése, az auth, adatvalidáció és KPI egységtesztjei (7 teszt), valamint a Next.js production build sikeresen lefutott. A saját Vercel deploy és a tényleges Vercel-domainről történő bejelentkezés/adatmentés a fenti beállítások után tesztelendő.
