@@ -1,6 +1,22 @@
-# KeriManager 2.6 – Next.js / Git / Vercel / Neon
+# KeriManager 2.7 – Next.js / Git / Vercel / Neon
 
 A hét modulból álló magyar nyelvű kereskedelmi vezetői alkalmazás, prémium erdőzöld, bézs és matt pezsgőarany arculattal. A felület HTML/CSS/JavaScript, a kiszolgálás és az API Next.js App Router. A Neon munkatér mentése verziószámmal védi a párhuzamos módosításokat.
+
+## 2.7 frissítés – intelligens vezetői asszisztens
+
+A Vezetői asszisztens a hét munkaterület és a KPI-célok alapján minden megnyitáskor szabályalapú prioritásokat állít elő. Kritikus jelzés: friss készlet- vagy polchiány, illetve friss adatok szerint beszállításig várható kifogyás. Fontos: egyéb készletkockázat, forgalmi eltérés, kampánykockázat, lejárt vagy magas prioritású feladat, esedékes intézkedés/cél, KPI-eltérés. Tervezett/adatellenőrzés: hiányos adatok, közelgő határidő, napi bejárás. A jelzések nem AI-hívások.
+
+Minden jelzéshez indoklás, javasolt intézkedés, javasolt határidő és forrásmegnyitás tartozik. Az áttekintés jelölése a mai napra érvényes, nem szünteti meg a kockázatot. Az asszisztensből jóváhagyással létrehozott csapatfeladat a forrásjelzéshez kapcsolódik; ugyanarra a jelzésre nem hoz újabb nyitott kapcsolt feladatot. Ha a feladat elvégzett, de a forráskockázat fennáll, a jelzés megmarad. A más modulban manuálisan létrehozott feladatok nem kerülnek automatikusan összepárosításra. A napi prioritáslista szűrhető és CSV-be exportálható.
+
+Frissítés: JSON mentés, ZIP kibontása a projekt gyökerébe, a .git és .env.local megőrzése. Nem szükséges SQL-migráció vagy új Vercel-környezeti változó.
+
+```powershell
+git add .
+git commit -m "KeriManager 2.7 Vezetoi asszisztens"
+git push
+```
+
+Próba: a készletfigyelőben rögzíts friss, beszállításig kifogyó terméket. Az asszisztensben ellenőrizd a kritikus jelzést, jelöld áttekintettnek, majd hozz létre egy kapcsolt intézkedési feladatot. Mentés és újratöltés után a kapcsolt feladatnak és áttekintésnek láthatónak kell maradnia. A feladat lezárása után a készletjelzés csak a forrásadat módosítása esetén szűnik meg.
 
 ## 2.6 frissítés – vezetői jelentésközpont
 
@@ -154,4 +170,4 @@ A GitHubhoz kapcsolt Vercel-projekt automatikusan új production deployt indít 
 
 ## Ellenőrzés
 
-A forrás szintaktikai ellenőrzése, az auth, adatvalidáció, KPI, készletfigyelő, kampány, csapat és jelentés egységtesztjei (28 teszt, köztük szimulált felületi teszt), valamint a Next.js production build sikeresen lefutott. A saját Vercel deploy és a tényleges Vercel-domainről történő bejelentkezés/adatmentés a fenti beállítások után tesztelendő.
+A forrás szintaktikai ellenőrzése, az auth, adatvalidáció, KPI, készletfigyelő, kampány, csapat, jelentés és asszisztens egységtesztjei (33 teszt, köztük szimulált felületi teszt), valamint a Next.js production build sikeresen lefutott. A saját Vercel deploy és a tényleges Vercel-domainről történő bejelentkezés/adatmentés a fenti beállítások után tesztelendő.
