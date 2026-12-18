@@ -126,3 +126,33 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .team-training{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f3eee5;padding:12px;border-radius:8px;margin:6px 0}
 .team-training>div:last-child{display:grid;gap:5px;text-align:right;font-size:13px}
 @media(max-width:720px){.team-line{flex-wrap:wrap;gap:8px}.team-line>div{flex-basis:60%}.team-line .pill{margin-left:26px}}
+
+/* 2.6 – jelentésközpont */
+.report-cover{background:#153a31;color:#f3e5c7;padding:25px;border:1px solid #806437;border-radius:13px;margin:0 0 18px}
+.report-cover h1{font-size:30px;margin:16px 0 4px;letter-spacing:-.4px}.report-cover p{margin:0 0 7px;font-size:16px}
+.report-cover small{color:#e0cba3;font-size:12px}.report-brand{display:flex;align-items:center;gap:10px;font-size:15px}
+.report-brand .logo{width:35px;height:35px;font-size:16px;border-radius:8px;background:#c6a46b;color:#153a31}
+.report-block{margin-bottom:16px}.report-block h2{margin-bottom:8px}
+.report-action{display:grid;grid-template-columns:70px minmax(0,1fr) auto;align-items:start;gap:12px;padding:12px 0;border-bottom:1px solid #e1d7c5}
+.report-action:last-child{border-bottom:0}.report-action p{margin:5px 0 0;color:#746951;font-size:12px;line-height:1.55}.report-action strong{font-size:14px}
+.report-chart-scroll{overflow:auto}.report-chart{display:flex;gap:8px;min-width:100%;margin-top:5px}.report-chart-col{flex:1;min-width:30px;text-align:center}.report-bars{height:130px;border-bottom:1px solid #e1d7c5;display:flex;align-items:end;justify-content:center;gap:3px;background:repeating-linear-gradient(to top,transparent 0,transparent 31px,#ede3d2 32px,#ede3d2 33px)}
+.report-bars i{display:block;width:35%;max-width:28px;border-radius:3px 3px 0 0}.report-bars .plan{background:#c6a46b}.report-bars .actual{background:#287b5b}.report-missing{font-size:10px;color:#a89c86}
+.report-chart-col small{display:block;color:#746951;font-size:10px;margin-top:5px}
+.report-table{margin-top:12px}.report-table th,.report-table td{padding:10px;font-size:12px}.report-table td:first-child{white-space:normal;min-width:145px}
+.report-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.report-sections .report-block{margin-bottom:0}
+.report-dl{margin:0}.report-dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid #e1d7c5;align-items:start}.report-dl>div:last-child{border-bottom:0}
+.report-dl dt,.report-dl dd{font-size:13px;margin:0}.report-dl dt small{display:block;color:#746951;font-size:11px;line-height:1.45;margin-top:4px}.report-dl dd{text-align:right;font-weight:650;color:#153a31;white-space:nowrap}
+@media(max-width:850px){.report-sections{grid-template-columns:1fr}.report-action{grid-template-columns:70px minmax(0,1fr)}.report-action button{grid-column:2;justify-self:start}}
+@media print{
+ body:has(#reportDocument) .pagehead,body:has(#reportDocument) .report-controls{display:none!important}
+ body:has(#reportDocument) #content{padding:0;max-width:none}
+ #reportDocument{color:#1d3028;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #reportDocument .report-cover{padding:16px;background:#fff;color:#153a31;border:1px solid #c6a46b}#reportDocument .report-cover small{color:#746951}
+ #reportDocument .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#reportDocument .metric{min-height:84px;padding:10px}#reportDocument .metric strong{font-size:20px}
+ #reportDocument .report-block{padding:12px;break-inside:auto}#reportDocument h2{break-after:avoid}
+ #reportDocument .report-action,#reportDocument .report-dl>div,#reportDocument tr{break-inside:avoid}
+ #reportDocument .report-sections{display:block}#reportDocument .report-sections .report-block{margin-bottom:10px;break-inside:avoid}
+ #reportDocument .report-chart-scroll,#reportDocument .scroll{overflow:visible}#reportDocument .report-chart-col{min-width:0}#reportDocument .report-chart-col small{font-size:8px}
+ #reportDocument .report-table{white-space:normal;table-layout:auto}#reportDocument .report-table th,#reportDocument .report-table td{font-size:9pt;padding:5px;min-width:0}
+ #reportDocument .report-table .pill{white-space:normal}
+}

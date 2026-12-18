@@ -1,6 +1,22 @@
-# KeriManager 2.5 – Next.js / Git / Vercel / Neon
+# KeriManager 2.6 – Next.js / Git / Vercel / Neon
 
 A hét modulból álló magyar nyelvű kereskedelmi vezetői alkalmazás, prémium erdőzöld, bézs és matt pezsgőarany arculattal. A felület HTML/CSS/JavaScript, a kiszolgálás és az API Next.js App Router. A Neon munkatér mentése verziószámmal védi a párhuzamos módosításokat.
+
+## 2.6 frissítés – vezetői jelentésközpont
+
+A Vezetői jelentések menüpont a jelenlegi munkatérből állítja össze a napi, az utolsó 7 napos heti, az aktuális hónap eddigi napjaira vonatkozó havi vagy egyéni jelentést (364/365 nap eltérésig, legfeljebb 366 nap). A hét munkaterület összefoglalója, KPI-célok, területi bontás, napi terv-tény diagram (31 napig), a közvetlenül előző azonos hosszúságú időszak összehasonlítása és az intézkedési javaslatok egy helyre kerülnek. A forgalmi összehasonlítás csak mindkét időszak minden napjára rögzített tényadat és pozitív előző forgalom mellett jelenik meg. Ez nem igazolja az összes terület teljes adatrögzítését.
+
+A készlet és státuszok aktuális pillanatképek, nem történeti adatok; az átfedő kampányok teljes rögzített értékei szerepelnek. Nyomtatás / PDF a böngésző nyomtatási párbeszédében: válaszd a Mentés PDF-ként lehetőséget. A CSV a teljes jelentés adatait, KPI-kat, napi sorokat, területi bontást és javaslatokat tartalmazza. A rendszer a jelentést megnyitáskor számolja, nem ütemezetten küldi, nem archiválja külön.
+
+Frissítés: készíts JSON mentést, bontsd ki a ZIP-et a projekt gyökerébe, őrizd meg a .git és .env.local állományokat. Nem szükséges SQL-migráció vagy új Vercel-környezeti változó.
+
+```powershell
+git add .
+git commit -m "KeriManager 2.6 Vezetoi jelentesek"
+git push
+```
+
+Próba: válts napi / heti / havi nézetek között, ellenőrizd a forgalmi lefedettséget, válaszd a CSV-exportot, majd a nyomtatási PDF-nézetet. Ellenőrizd az exportált adatokat a forrásmodulokhoz képest.
 
 ## 2.5 frissítés – csapatáttekintés
 
@@ -138,4 +154,4 @@ A GitHubhoz kapcsolt Vercel-projekt automatikusan új production deployt indít 
 
 ## Ellenőrzés
 
-A forrás szintaktikai ellenőrzése, az auth, adatvalidáció, KPI, készletfigyelő, kampány és csapat egységtesztjei (23 teszt, köztük szimulált felületi teszt), valamint a Next.js production build sikeresen lefutott. A saját Vercel deploy és a tényleges Vercel-domainről történő bejelentkezés/adatmentés a fenti beállítások után tesztelendő.
+A forrás szintaktikai ellenőrzése, az auth, adatvalidáció, KPI, készletfigyelő, kampány, csapat és jelentés egységtesztjei (28 teszt, köztük szimulált felületi teszt), valamint a Next.js production build sikeresen lefutott. A saját Vercel deploy és a tényleges Vercel-domainről történő bejelentkezés/adatmentés a fenti beállítások után tesztelendő.

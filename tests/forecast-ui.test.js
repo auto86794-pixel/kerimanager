@@ -6,12 +6,13 @@ import * as stock from '../public/stock-forecast.js';
 import * as kpi from '../public/kpi.js';
 import * as campaigns from '../public/campaign.js';
 import * as team from '../public/team-insights.js';
+import * as reports from '../public/reports.js';
 test('forecast rendering, editor and task handoff with simulated DOM',()=>{
  const nodes=new Map();
  const $=s=>{if(!nodes.has(s))nodes.set(s,{innerHTML:'',textContent:'',classList:{add(){},remove(){}},addEventListener(){},showModal(){this.open=true},close(){}});return nodes.get(s)};
  const events={};
  const document={querySelector:$,addEventListener:(name,fn)=>{(events[name]??=[]).push(fn)}};
- const c=vm.createContext({...stock,...kpi,...campaigns,...team,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}},crypto:{randomUUID:()=>Math.random().toString()},fetch:()=>new Promise(()=>{}),console});
+ const c=vm.createContext({...stock,...kpi,...campaigns,...team,...reports,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}},crypto:{randomUUID:()=>Math.random().toString()},fetch:()=>new Promise(()=>{}),console});
  const source=readFileSync(new URL('../public/app.js',import.meta.url),'utf8').replace(/^import .*;\n/gm,'');
  vm.runInContext(source+'\n globalThis.testAPI={go,open,day,getData:()=>data,forecastPage,forecastRows};',c);
  const api=c.testAPI;api.go('forecast');
@@ -39,6 +40,12 @@ test('forecast rendering, editor and task handoff with simulated DOM',()=>{
  for(const fn of events.change)fn({target:{id:'',dataset:{task:t.id},checked:true}});
  assert.equal(t.completedOn,api.day());assert.equal(t.status,'Elvégezve');
  api.open('team',t);assert.match($('#fields').innerHTML,/name="completedOn"/);
+ api.go('reports');assert.match($('#content').innerHTML,/Napi jelentés/);assert.match($('#content').innerHTML,/id="reportDocument"/);
+ for(const fn of events.click)fn({target:{closest:()=>({dataset:{reportpreset:'week'}})}});
+ assert.match($('#content').innerHTML,/Heti jelentés/);assert.match($('#content').innerHTML,/KPI eredmények/);
+ for(const fn of events.click)fn({target:{closest:()=>({dataset:{reportpreset:'month'}})}});
+ assert.match($('#content').innerHTML,/Havi jelentés/);
+ 
  
  
 });
