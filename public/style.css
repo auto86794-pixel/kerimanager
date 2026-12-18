@@ -89,3 +89,40 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .fc-buttons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fc-buttons .secondary{font-size:12px;padding:5px 9px}
 @media(max-width:720px){.fc-method{grid-template-columns:1fr;gap:12px}.fc-table .fc-action{min-width:180px}}
+
+/* 2.4 – kampánynaptár */
+.campaign-calendar{margin-bottom:18px}.campaign-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.campaign-controls select{border:1px solid #d8c8a9;background:#fffcf6;color:#153a31;border-radius:8px;padding:10px;font-size:13px}
+.campaign-cal-scroll{overflow:auto}
+.campaign-grid{display:grid;grid-template-columns:repeat(7,minmax(104px,1fr));border:1px solid #e1d7c5;border-radius:9px;overflow:hidden}
+.campaign-weekday{background:#eee3cf;text-align:center;padding:9px;color:#746044;font-size:12px;font-weight:650}
+.campaign-day{min-height:112px;border-right:1px solid #e1d7c5;border-top:1px solid #e1d7c5;padding:6px;min-width:0;background:#fffaf0}
+.campaign-day:nth-child(7n){border-right:0}.campaign-day.outside{background:#f2eee6;color:#a89c86}
+.campaign-day.today{background:#f3e5c9;box-shadow:inset 0 0 0 1px #b18b49}
+.campaign-number{display:block;color:inherit;background:transparent;border:0;padding:4px;font-size:13px;font-weight:650;min-width:25px;text-align:left}
+.campaign-event{display:block;width:100%;text-align:left;background:#e1eee1;color:#153a31;border:0;border-left:3px solid #287b5b;border-radius:4px;padding:5px;margin:3px 0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.campaign-event.risk{background:#f3e2be;border-color:#b18b49;color:#715521}.campaign-event.closed{background:#ece8dd;border-color:#ada18b;color:#746951}
+.campaign-more{font-size:10px;color:#746951}
+.campaign-lower{display:grid;grid-template-columns:minmax(235px,1fr) minmax(0,2fr);gap:17px}
+.campaign-list-item{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:1px solid transparent;border-bottom:1px solid #e1d7c5;background:transparent;padding:12px 9px;color:#153a31;border-radius:8px}
+.campaign-list-item.selected{background:#efe2c8;border-color:#d8c8a9}
+.campaign-list-item small{display:block;color:#746951;font-size:11px;margin-top:4px}
+.campaign-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.campaign-stats>div{background:#f3eee5;padding:12px;border:1px solid #e1d7c5;border-radius:8px;min-width:0}
+.campaign-stats span,.campaign-stats small{display:block;font-size:11px;color:#746951}.campaign-stats strong{display:block;color:#153a31;font-size:19px;margin-top:5px;overflow-wrap:anywhere}
+.campaign-progress{margin-bottom:13px}.campaign-actions{margin-top:16px}
+@media(max-width:1150px){.campaign-lower{grid-template-columns:1fr}}
+@media(max-width:720px){.campaign-calendar .sectiontitle{flex-wrap:wrap;gap:8px}.campaign-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 2.5 – csapatáttekintés */
+.team-detail .sectiontitle{gap:10px;flex-wrap:wrap}
+.team-detail select{border:1px solid #d8c8a9;background:#fffcf6;color:#153a31;border-radius:8px;padding:8px;font-size:13px}
+.team-line{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #e1d7c5}
+.team-line input{width:18px;height:18px;flex-shrink:0;accent-color:#287c5b}.team-line>div{flex:1;min-width:0}
+.team-line strong,.team-training strong{font-size:13px;overflow-wrap:anywhere}
+.team-line small,.team-training small{display:block;color:#746951;font-size:11px;margin-top:3px}
+.team-programmes{margin-top:22px;border-top:1px solid #e1d7c5;padding-top:16px}
+.team-programmes h2:not(:first-child){margin-top:18px}
+.team-training{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f3eee5;padding:12px;border-radius:8px;margin:6px 0}
+.team-training>div:last-child{display:grid;gap:5px;text-align:right;font-size:13px}
+@media(max-width:720px){.team-line{flex-wrap:wrap;gap:8px}.team-line>div{flex-basis:60%}.team-line .pill{margin-left:26px}}

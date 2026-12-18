@@ -4,12 +4,14 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import * as stock from '../public/stock-forecast.js';
 import * as kpi from '../public/kpi.js';
+import * as campaigns from '../public/campaign.js';
+import * as team from '../public/team-insights.js';
 test('forecast rendering, editor and task handoff with simulated DOM',()=>{
  const nodes=new Map();
  const $=s=>{if(!nodes.has(s))nodes.set(s,{innerHTML:'',textContent:'',classList:{add(){},remove(){}},addEventListener(){},showModal(){this.open=true},close(){}});return nodes.get(s)};
  const events={};
  const document={querySelector:$,addEventListener:(name,fn)=>{(events[name]??=[]).push(fn)}};
- const c=vm.createContext({...stock,...kpi,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}},crypto:{randomUUID:()=>Math.random().toString()},fetch:()=>new Promise(()=>{}),console});
+ const c=vm.createContext({...stock,...kpi,...campaigns,...team,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}},crypto:{randomUUID:()=>Math.random().toString()},fetch:()=>new Promise(()=>{}),console});
  const source=readFileSync(new URL('../public/app.js',import.meta.url),'utf8').replace(/^import .*;\n/gm,'');
  vm.runInContext(source+'\n globalThis.testAPI={go,open,day,getData:()=>data,forecastPage,forecastRows};',c);
  const api=c.testAPI;api.go('forecast');
@@ -21,4 +23,22 @@ test('forecast rendering, editor and task handoff with simulated DOM',()=>{
  const btn={dataset:{forecasttask:product.id}};
  for(const fn of events.click)fn({target:{closest:()=>btn}});
  assert.match($('#fields').innerHTML,/Készletellenőrzés:/);assert.match($('#fields').innerHTML,/95 db/);
+ const promo=api.getData().promos[0];Object.assign(promo,{start:api.day(),end:api.day(),campaignType:'Szezonális',productRef:product.id,plannedUnits:100,campaignSold:10});
+ api.go('campaign');assert.match($('#content').innerHTML,/Kampánynaptár/);
+ for(const fn of events.click)fn({target:{closest:()=>({dataset:{campaignpick:promo.id}})}});
+ assert.match($('#content').innerHTML,/55 db/);
+ api.open('promos',promo);assert.match($('#fields').innerHTML,/name="productRef"/);
+ for(const fn of events.change)fn({target:{id:'',dataset:{campaignid:promo.id,campaigncheck:'0'},checked:true}});
+ assert.equal(promo.campaignChecks[0],true);
+ for(const fn of events.click)fn({target:{closest:()=>({dataset:{campaigntask:promo.id}})}});
+ assert.match($('#fields').innerHTML,/Kampányellenőrzés:/);
+ const t=api.getData().team[1];t.owner='Teszt Felelős';t.effortMinutes=90;t.status='Nyitott';
+ api.go('teamview');assert.match($('#content').innerHTML,/Csapatáttekintés/);
+ for(const fn of events.click)fn({target:{closest:()=>({dataset:{teampick:team.ownerKey(t.owner)}})}});
+ assert.match($('#content').innerHTML,/1,5 óra/);
+ for(const fn of events.change)fn({target:{id:'',dataset:{task:t.id},checked:true}});
+ assert.equal(t.completedOn,api.day());assert.equal(t.status,'Elvégezve');
+ api.open('team',t);assert.match($('#fields').innerHTML,/name="completedOn"/);
+ 
+ 
 });

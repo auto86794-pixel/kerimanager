@@ -1,6 +1,34 @@
-# KeriManager 2.3 – Next.js / Git / Vercel / Neon
+# KeriManager 2.5 – Next.js / Git / Vercel / Neon
 
 A hét modulból álló magyar nyelvű kereskedelmi vezetői alkalmazás, prémium erdőzöld, bézs és matt pezsgőarany arculattal. A felület HTML/CSS/JavaScript, a kiszolgálás és az API Next.js App Router. A Neon munkatér mentése verziószámmal védi a párhuzamos módosításokat.
+
+## 2.5 frissítés – csapatáttekintés
+
+A Csapatáttekintés a meglévő feladatok felelősei, a betanított munkatársak és mentorok szerint csoportosít. Azonos, kis-/nagybetűben és szóközben eltérő nevek összevonva jelennek meg; nem önálló személyzeti törzs. A határidőszaki teljesítési arány az adott határidőre eső feladatok aktuális állapotát mutatja. Határidőre teljesítést csak ismert lezárási dátumú feladatokból számol. A korábbi lezárt, dátum nélküli feladatoknál a dátum ismeretlen marad. Új lezárásnál a ténylegesen megadott dátum, ennek hiányában az alkalmazásban történő lezárás napja rögzül. A ráfordítás opcionális percbecslés, nem mért munkaidő. CSV-export és a betanítási programok közvetlen megnyitása is elérhető.
+
+A 2.5 csomag a 2.4-es kampánynaptárt is tartalmazza; a 2.3-ról közvetlenül frissíthető. Mentés után bontsd ki a ZIP-et a projekt gyökerébe, őrizd meg a .git és .env.local állományokat. Nem szükséges SQL-migráció vagy új Vercel-környezeti változó.
+
+```powershell
+git add .
+git commit -m "KeriManager 2.5 Csapatattekintes"
+git push
+```
+
+Próba: hozz létre egy felelőssel ellátott, mai határidejű, 90 percre becsült feladatot. A Csapatáttekintésben válaszd ki a felelőst, ellenőrizd a nyitott feladatot és az 1,5 órás becslést, majd zárd le. Ellenőrizd a mai teljesítési dátumot és az újratöltés utáni állapotot. Az eredmény nem munkavállalói minősítés; a különböző feladatok terhelése és minősége nem azonos.
+
+## 2.4 frissítés – kampánynaptár
+
+A kampánynaptár havi nézetet, kampánytípus-szűrést, öt kézzel kipipálható végrehajtási ellenőrzőpontot, készlettermék-kapcsolatot, darabigény-számítást, átfedési figyelmeztetéseket és CSV-exportot tartalmaz. Egy kampányhoz egy készlettermék kapcsolható; a kézzel megadott darabterv elsőbbséget élvez. Ha nincs darabterv, a kapcsolt készlettermék átlagos napi fogyása × (1 + növekedés %) × kampánynapok ad becslést. Futó kampányban a hátralévő igény kiszámításához meg kell adni az eddig eladott darabszámot. A pillanatnyi készlethez viszonyított hiány nem jövőbeli előrejelzés és nem készletfoglalás. A normál fogyás, beérkezések, többi kampány tényleges készletfelhasználása nem számítódik be, az átfedő kampányok jelzést kapnak.
+
+Frissítés meglévő projektben: JSON mentés, ZIP kibontása a projekt gyökerébe, felülírás, a .git és .env.local megőrzése. Új SQL vagy környezeti változó nem kell.
+
+```powershell
+git add .
+git commit -m "KeriManager 2.4 Kampanynaptar"
+git push
+```
+
+Próba: kapcsolj egy 35 db-os, mai dátumú készletterméket egy holnap kezdődő, 3 napos kampányhoz, napi 10 db-os rögzített átlag mellett, 50% növekedést megadva. A becsült teljes igény 45 db, a pillanatnyi készlethez képest 10 db hiány. Pipálj ki egy ellenőrzőpontot, töltsd újra az oldalt és ellenőrizd a felhőmentést.
 
 ## 2.3 frissítés – készletfigyelő
 
@@ -110,4 +138,4 @@ A GitHubhoz kapcsolt Vercel-projekt automatikusan új production deployt indít 
 
 ## Ellenőrzés
 
-A forrás szintaktikai ellenőrzése, az auth, adatvalidáció, KPI és készletfigyelő egységtesztjei (13 teszt, köztük szimulált felületi teszt), valamint a Next.js production build sikeresen lefutott. A saját Vercel deploy és a tényleges Vercel-domainről történő bejelentkezés/adatmentés a fenti beállítások után tesztelendő.
+A forrás szintaktikai ellenőrzése, az auth, adatvalidáció, KPI, készletfigyelő, kampány és csapat egységtesztjei (23 teszt, köztük szimulált felületi teszt), valamint a Next.js production build sikeresen lefutott. A saját Vercel deploy és a tényleges Vercel-domainről történő bejelentkezés/adatmentés a fenti beállítások után tesztelendő.
